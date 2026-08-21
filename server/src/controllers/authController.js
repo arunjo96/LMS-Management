@@ -24,6 +24,7 @@ export const register = async (req, res) => {
       name,
       email,
       password,
+      role
     } = req.body;
 
     const existingUser = await User.findOne({ email });
@@ -39,6 +40,7 @@ export const register = async (req, res) => {
       name,
       email,
       password,
+      role,
   
     });
 
