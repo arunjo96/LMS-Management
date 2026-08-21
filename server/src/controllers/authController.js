@@ -36,34 +36,39 @@ export const register = async (req, res) => {
       });
     }
 
-    const user = await User.create({
-      name,
-      email,
-      password,
-      role,
-  
-    });
+   const user = await User.create({
+     name,
+     email,
+     password,
+     role,
+   });
 
-    await sendEmail({
-      to: user.email,
-      subject: "Welcome to LMS",
-      html: welcomeMail(
-        user.name,
-        `${process.env.CLIENT_URL}/login?source=welcome`,
-      ),
-    });
+   // ✅ First send response to frontend
+   res.status(201).json({
+     success: true,
+     message: "User created successfully.",
+     data: {
+       id: user._id,
+       name: user.name,
+       email: user.email,
+       role: user.role,
+       status: user.status,
+     },
+   });
 
-    return res.status(201).json({
-      success: true,
-      message: "User created successfully.",
-      data: {
-        id: user._id,
-        name: user.name,
-        email: user.email,
-        role: user.role,
-        status: user.status,
-      },
-    });
+   // ✅ Send welcome email in background
+   sendEmail({
+     to: user.email,
+     subject: "Welcome to LMS",
+     html: welcomeMail(
+       user.name,
+       `${process.env.CLIENT_URL}/login?source=welcome`,
+     ),
+   }).catch((err) => {
+     console.error("Welcome Mail Error:", err);
+   });
+
+   return;
   } catch (error) {
     console.error(error);
 

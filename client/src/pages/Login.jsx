@@ -73,7 +73,7 @@ const Login = () => {
         password,
       });
 
-      console.log("Login successful:", response.data);
+      
 
       /* ======================================================
          Store New User Credentials
