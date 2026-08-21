@@ -43,7 +43,6 @@ export const register = async (req, res) => {
      role,
    });
 
-   // ✅ First send response to frontend
    res.status(201).json({
      success: true,
      message: "User created successfully.",
@@ -56,7 +55,7 @@ export const register = async (req, res) => {
      },
    });
 
-   // ✅ Send welcome email in background
+
    sendEmail({
      to: user.email,
      subject: "Welcome to LMS",
@@ -134,7 +133,8 @@ export const login = async (req, res) => {
     res.cookie("refreshToken", refreshToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
+      sameSite: "None",
+      path: "/",
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 
@@ -232,7 +232,8 @@ export const logout = async (req, res) => {
     res.clearCookie("refreshToken", {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
+      sameSite: "None",
+      path: "/"
     });
 
     return res.status(200).json({
